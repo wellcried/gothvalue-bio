@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gothvalue - Биография</title>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Titillium Web', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a0000 30%, #330000 70%, #4d0000 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #8B0000, #660000, #8B0000, #660000);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(139, 0, 0, 0.3);
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            color: #ff4d4d;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B0000, #330000);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(139, 0, 0, 0.3) 0%, rgba(0,0,0,0) 70%);
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+
+        .pentagram {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            animation: rotate 10s linear infinite;
+        }
+
+        .pentagram::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(36deg, transparent 45%, #ff0000 45%, #ff0000 55%, transparent 55%) 0 0,
+                linear-gradient(72deg, transparent 45%, #ff0000 45%, #ff0000 55%, transparent 55%) 0 0,
+                linear-gradient(108deg, transparent 45%, #ff0000 45%, #ff0000 55%, transparent 55%) 0 0,
+                linear-gradient(144deg, transparent 45%, #ff0000 45%, #ff0000 55%, transparent 55%) 0 0,
+                linear-gradient(180deg, transparent 45%, #ff0000 45%, #ff0000 55%, transparent 55%) 0 0;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            filter: drop-shadow(0 0 8px #ff0000);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(139, 0, 0, 0.5);
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.3), transparent);
+            transition: all 0.6s;
+            z-index: -1;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(139, 0, 0, 0.3);
+            border-color: rgba(139, 0, 0, 0.7);
+        }
+
+        .social-btn:hover::before {
+            left: 100%;
+        }
+
+        .social-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .steam { 
+            background: linear-gradient(135deg, #1a0000, #330000); 
+            border-color: rgba(139, 0, 0, 0.5);
+        }
+        .tiktok { 
+            background: linear-gradient(135deg, #1a0000, #330000); 
+            border-color: rgba(139, 0, 0, 0.5);
+        }
+        .soundcloud { 
+            background: linear-gradient(135deg, #1a0000, #330000); 
+            border-color: rgba(139, 0, 0, 0.5);
+        }
+        .discord { 
+            background: linear-gradient(135deg, #1a0000, #330000); 
+            border-color: rgba(139, 0, 0, 0.5);
+        }
+        .telegram { 
+            background: linear-gradient(135deg, #1a0000, #330000); 
+            border-color: rgba(139, 0, 0, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(139, 0, 0, 0.2);
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .social-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">Gothvalue</h1>
+            <p class="tagline">#@cryingcultt 4ever <3</p>
+        </header>
+
+        <section class="profile-section">
+            <div class="profile-image">
+                <div class="pentagram"></div>
+            </div>
+
+            <div class="social-buttons">
+                <a href="https://steamcommunity.com/id/gothdiamonds/" class="social-btn steam" target="_blank">
+                    <span class="social-icon">🎮</span>
+                    Steam Аккаунт
+                </a>
+                
+                <a href="https://www.tiktok.com/@wellcried" class="social-btn tiktok" target="_blank">
+                    <span class="social-icon">🎵</span>
+                    TikTok Аккаунт
+                </a>
+                
+                <a href="https://soundcloud.com/wellcried" class="social-btn soundcloud" target="_blank">
+                    <span class="social-icon">🎧</span>
+                    SoundCloud Аккаунт
+                </a>
+                
+                <a href="https://discord.gg/jGfcVMQrVs" class="social-btn discord" target="_blank">
+                    <span class="social-icon">💬</span>
+                    Discord Сервер
+                </a>
+                
+                <a href="https://t.me/cryingcultt" class="social-btn telegram" target="_blank">
+                    <span class="social-icon">📱</span>
+                    Telegram Канал
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2023 Gothvalue. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Добавляем дополнительную анимацию при наведении на кнопки
+        document.querySelectorAll('.social-btn').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.05)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
